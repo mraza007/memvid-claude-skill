@@ -1,0 +1,35 @@
+{
+  "name": "memvid-claude-plugin",
+  "version": "1.0.0",
+  "description": "Search memvid memories from within Claude Code sessions",
+  "author": "hackerman",
+  "license": "MIT",
+  "keywords": ["claude-code", "memvid", "memory", "search"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mraza007/memvid-claude-skill.git"
+  },
+  "claude-plugin": {
+    "skills": [
+      {
+        "name": "memory",
+        "description": "Search your conversation memory using memvid. Use when recalling past decisions, discussions, or context from previous sessions.",
+        "path": "skills/memory.md"
+      }
+    ],
+    "hooks": {
+      "SessionStart": [
+        {
+          "matcher": "startup|resume",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "node ${CLAUDE_PLUGIN_ROOT}/hooks/session-context.js",
+              "timeout": 10
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
